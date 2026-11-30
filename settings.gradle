@@ -1,1 +1,12 @@
-pluginManagement { repositories { gradlePluginPortal(); maven { url = 'https://maven.minecraftforge.net' }; mavenCentral() } }\nrootProject.name = 'IronManPersian'\n
+
+pluginManagement {
+    repositories {
+        gradlePluginPortal()
+        maven {
+            url = 'https://maven.minecraftforge.net'
+        }
+        mavenCentral()
+    }
+}
+
+rootProject.name = 'IronManPersian'

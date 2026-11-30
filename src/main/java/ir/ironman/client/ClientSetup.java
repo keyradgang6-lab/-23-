@@ -1,9 +1,29 @@
+
 package ir.ironman.client;
+
+import net.minecraft.client.KeyMapping;
 import net.minecraftforge.client.event.RegisterKeyMappingsEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
-@Mod.EventBusSubscriber(modid="ironmanpersian",bus=Mod.EventBusSubscriber.Bus.MOD,value=net.minecraftforge.api.distmarker.Dist.CLIENT)
+import net.minecraftforge.api.distmarker.Dist;
+import org.lwjgl.glfw.GLFW;
+
+@Mod.EventBusSubscriber(
+    modid = "ironmanpersian",
+    bus = Mod.EventBusSubscriber.Bus.MOD,
+    value = Dist.CLIENT
+)
 public class ClientSetup {
- public static final net.minecraft.client.KeyMapping SKILL_KEY=new net.minecraft.client.KeyMapping("key.ironmanpersian.skilltree", net.minecraft.client.KeyMapping.Category.MISC, org.lwjgl.glfw.GLFW.GLFW_KEY_K);
- @SubscribeEvent public static void registerKeys(RegisterKeyMappingsEvent e){e.register(SKILL_KEY);}
+
+    public static final KeyMapping SKILL_KEY =
+        new KeyMapping(
+            "key.ironmanpersian.skilltree",
+            GLFW.GLFW_KEY_K,
+            "category.ironmanpersian"
+        );
+
+    @SubscribeEvent
+    public static void registerKeys(RegisterKeyMappingsEvent event) {
+        event.register(SKILL_KEY);
+    }
 }
